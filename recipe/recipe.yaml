@@ -1,0 +1,59 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/prefix-dev/recipe-format/main/schema.json
+schema_version: 1
+
+context:
+  name: responsibleai-text
+  version: "0.2.8"
+
+package:
+  name: ${{ name|lower }}
+  version: ${{ version }}
+
+source:
+  url: https://files.pythonhosted.org/packages/source/r/responsibleai-text/responsibleai_text-${{ version }}.tar.gz
+  sha256: 67499822b7f150a16a02a510a78acabf366d0a13c8d60c3b335d448b3eb4e193
+
+build:
+  number: 0
+  noarch: python
+  script:
+    - cp ${{ RECIPE_DIR }}/requirements.txt ${{ SRC_DIR }}/requirements.txt
+    - ${{ PYTHON }} -m pip install . -vv --no-deps --no-build-isolation
+
+requirements:
+  host:
+    - python ${{ python_min }}.*
+    - setuptools
+    - pip
+  run:
+    - python >=${{ python_min }}
+    - setuptools <81
+    - numpy >=1.17.2
+    - pandas >=0.25.1
+    - scikit-learn >=0.22.1
+    - scipy >=1.4.1
+    - semver >=2.13.0,<2.14.dev0
+    - nlp-feature-extractors ==0.1.0
+    - responsibleai >=0.34.1
+    - pillow >=10.0.0
+    - lightgbm >=2.0.11,<5
+    - sentencepiece <0.2.2
+
+tests:
+  - python:
+      imports:
+        - responsibleai_text
+      pip_check: true
+      python_version:
+        - ${{ python_min }}.*
+        - "*"
+
+about:
+  summary: SDK API to assess text Machine Learning models.
+  license: MIT
+  license_file: LICENSE
+  homepage: https://github.com/microsoft/responsible-ai-toolbox
+
+extra:
+  recipe-maintainers:
+    - rxm7706
